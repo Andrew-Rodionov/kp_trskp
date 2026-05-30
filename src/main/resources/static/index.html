@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Родной</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+<!-- Основное приложение: левая панель навигации и правая область сообщений -->
+<div class="layout">
+    <aside class="sidebar">
+        <!-- Заголовок боковой панели и кнопка выхода -->
+        <div class="sidebar-header">
+            <h2>Родной</h2>
+            <button id="logoutBtn" class="btn-icon" title="Выйти">⎋</button>
+        </div>
+
+        <!-- Блок профиля текущего пользователя -->
+        <div class="profile-card" id="profileCard">
+            <img id="myAvatar" class="avatar" src="/assets/default-avatar.svg" alt="avatar">
+            <div>
+                <div id="myName">...</div>
+                <div id="myTag" class="muted">...</div>
+            </div>
+            <label class="btn-small" for="avatarInput">Аватар</label>
+            <input id="avatarInput" type="file" accept="image/*" hidden>
+        </div>
+
+        <!-- Поиск пользователей и результаты поиска -->
+        <div class="panel">
+            <input id="userSearch" type="text" placeholder="Поиск @tag или username">
+            <ul id="userResults" class="list"></ul>
+        </div>
+
+        <!-- Кнопка создания нового группового чата -->
+        <div class="panel actions">
+            <button id="createGroupBtn">+ Групповой чат</button>
+        </div>
+
+        <!-- Список доступных чатов -->
+        <h3>Мои чаты</h3>
+        <ul id="chatList" class="list"></ul>
+    </aside>
+
+    <section class="chat">
+        <!-- Шапка чата, статус и инструменты фильтрации -->
+        <header class="chat-header">
+            <div class="chat-title-row">
+                <h2 id="chatTitle">Выберите чат</h2>
+                <button id="clientInfoBtn" class="btn-icon" title="Информация о клиентах">!</button>
+            </div>
+            <div>
+                <p id="chatMeta" class="muted"></p>
+            </div>
+            <div class="chat-tools">
+                <input id="msgSearch" type="text" placeholder="Поиск в чате">
+                <input id="dateFrom" type="datetime-local">
+                <input id="dateTo" type="datetime-local">
+                <button id="filterBtn">Фильтр</button>
+                <button id="exportBtn">Экспорт .txt</button>
+            </div>
+        </header>
+
+        <!-- Лента сообщений -->
+        <div id="messages" class="messages"></div>
+
+        <!-- Форма отправки сообщения, эмодзи и вложения -->
+        <form id="messageForm" class="composer">
+            <button type="button" id="emojiBtn" title="Эмодзи">😊</button>
+            <button type="button" id="attachmentBtn" title="Прикрепить файл">📎</button>
+            <div id="emojiPicker" class="emoji-picker hidden"></div>
+            <input id="messageInput" type="text" placeholder="Напишите сообщение..." autocomplete="off">
+            <button type="submit">Отправить</button>
+            <input id="fileInput" type="file" hidden>
+        </form>
+    </section>
+</div>
+
+<!-- Модальное окно для создания группового чата -->
+<div id="groupModal" class="modal hidden">
+    <div class="modal-content">
+        <h3>Новый групповой чат</h3>
+        <input id="groupTitle" type="text" placeholder="Название группы">
+        <input id="groupMembers" type="text" placeholder="@ivan, @maria или ivan,maria">
+        <div class="modal-actions">
+            <button id="groupCancel">Отмена</button>
+            <button id="groupCreate">Создать</button>
+        </div>
+    </div>
+</div>
+
+<!-- Модальное окно с информацией о клиентах текущего чата -->
+<div id="clientInfoModal" class="modal hidden">
+    <div class="modal-content">
+        <h3>Информация о клиентах</h3>
+        <div id="clientInfoList"></div>
+        <div class="modal-actions">
+            <button id="clientInfoClose">Закрыть</button>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/sockjs-client@1/dist/sockjs.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/stompjs@2.3.3/lib/stomp.min.js"></script>
+<script type="module" src="/js/chat.js"></script>
+</body>
+</html>

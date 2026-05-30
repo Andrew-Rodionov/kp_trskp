@@ -1,0 +1,380 @@
+/* Цветовая палитра и токены для тёмной темы */
+:root {
+    color-scheme: dark;
+    --bg: #0f1218;
+    --surface: #171b22;
+    --surface-2: #1f2530;
+    --accent: #63a4ff;
+    --accent-2: #4b8fe8;
+    --text: #e8ecf1;
+    --muted: #9aa4b2;
+    --danger: #ff6b6b;
+    --border: #2a3140;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+}
+
+a { color: var(--accent); }
+
+/* Стили страниц авторизации: вход и регистрация */
+.auth-page {
+    display: grid;
+    place-items: center;
+    min-height: 100vh;
+}
+
+.auth-card {
+    width: min(420px, 92%);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px;
+}
+
+input, button, select {
+    font: inherit;
+}
+
+input, button {
+    width: 100%;
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: #11151d;
+    color: var(--text);
+}
+
+button {
+    background: var(--accent);
+    border: 0;
+    cursor: pointer;
+    transition: background .2s;
+}
+
+button:hover { background: var(--accent-2); }
+
+.btn-icon, .btn-small {
+    width: auto;
+    padding: 6px 10px;
+    font-size: 13px;
+}
+
+/* Основной макет: боковая панель и пространство чата */
+.layout {
+    display: grid;
+    grid-template-columns: 340px 1fr;
+    min-height: 100vh;
+}
+
+.sidebar {
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    padding: 14px;
+    overflow-y: auto;
+}
+
+.sidebar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.profile-card {
+    display: grid;
+    grid-template-columns: 48px 1fr auto;
+    gap: 10px;
+    align-items: center;
+    background: var(--surface-2);
+    border-radius: 12px;
+    padding: 10px;
+    margin: 12px 0;
+}
+
+.avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    object-fit: cover;
+    background: #2a3140;
+}
+
+.muted { color: var(--muted); font-size: 13px; }
+
+.panel { margin-bottom: 12px; }
+
+.list {
+    list-style: none;
+    padding: 0;
+    margin: 8px 0 0;
+}
+
+.list li {
+    padding: 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    border: 1px solid transparent;
+}
+
+.list li:hover, .list li.active {
+    background: var(--surface-2);
+    border-color: var(--border);
+}
+
+.chat-header {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+    flex-wrap: wrap;
+}
+
+.chat-title-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-icon {
+    width: auto;
+    padding: 6px 10px;
+    font-size: 13px;
+    background: #2a3140;
+}
+
+.client-info-row {
+    margin-bottom: 12px;
+    padding: 10px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface-2);
+}
+
+.client-info-row div {
+    font-size: 13px;
+    word-break: break-word;
+}
+
+.chat-tools {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.chat-tools input, .chat-tools button {
+    width: auto;
+    margin: 0;
+    min-width: 120px;
+}
+
+/* Контейнер для списка сообщений чата */
+.messages {
+    max-height: calc(100vh - 220px);
+    overflow-y: auto;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Строка сообщения: аватарка + пузырь */
+.msg-row {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    max-width: 78%;
+}
+
+.msg-other {
+    align-self: flex-start;
+    flex-direction: row;
+}
+
+.msg-own {
+    align-self: flex-end;
+    flex-direction: row-reverse;
+}
+
+/* Аватарка в сообщении */
+.msg-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    object-fit: cover;
+    background: var(--surface-2);
+    flex-shrink: 0;
+}
+
+/* Пузырь */
+.msg-bubble {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding: 8px 12px 6px;
+    border-radius: 14px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    min-width: 80px;
+}
+
+.msg-own .msg-bubble {
+    background: #1b2d4a;
+    border-color: #2a4470;
+    border-radius: 14px 14px 4px 14px;
+}
+
+.msg-other .msg-bubble {
+    border-radius: 14px 14px 14px 4px;
+}
+
+.msg-deleted .msg-text {
+    opacity: 0.55;
+    font-style: italic;
+}
+
+/* Никнейм над текстом */
+.msg-sender {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--accent);
+    margin-bottom: 2px;
+}
+
+.msg-own .msg-sender {
+    color: #7eb8ff;
+    text-align: right;
+}
+
+/* Текст сообщения */
+.msg-text {
+    font-size: 14px;
+    line-height: 1.45;
+    word-break: break-word;
+    white-space: pre-wrap;
+}
+
+/* Мета: время, статус */
+.msg-meta {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    margin-top: 4px;
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.msg-own .msg-meta {
+    justify-content: flex-end;
+}
+
+.msg-status {
+    color: var(--accent);
+}
+
+.msg-edited {
+    color: var(--muted);
+    font-style: italic;
+}
+
+/* Кнопки редактирования/удаления */
+.msg-actions {
+    display: flex;
+    gap: 6px;
+    margin-top: 6px;
+}
+
+.msg-actions button {
+    width: auto;
+    margin: 0;
+    padding: 3px 8px;
+    font-size: 11px;
+    background: #2a3140;
+    border-radius: 6px;
+}
+
+.composer {
+    display: grid;
+    grid-template-columns: auto auto 1fr auto;
+    gap: 8px;
+    padding: 12px;
+    border-top: 1px solid var(--border);
+    background: var(--surface);
+    position: relative;
+}
+
+.composer input, .composer button { margin: 0; }
+
+.msg-attachment {
+    margin-top: 8px;
+}
+
+.msg-attachment a {
+    color: var(--accent);
+    text-decoration: underline;
+    word-break: break-all;
+}
+
+.emoji-picker {
+    position: absolute;
+    bottom: 56px;
+    left: 12px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px;
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 4px;
+    z-index: 10;
+}
+
+.emoji-picker button {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    background: transparent;
+}
+
+.hidden { display: none !important; }
+
+/* Модальные окна для группового чата и информации о клиентах */
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.55);
+    display: grid;
+    place-items: center;
+    z-index: 100;
+}
+
+.modal-content {
+    width: min(420px, 92%);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.modal-actions button { flex: 1; }
+
+@media (max-width: 900px) {
+    .layout { grid-template-columns: 1fr; }
+    .sidebar { max-height: 40vh; }
+    .messages { height: calc(60vh - 150px); }
+}
